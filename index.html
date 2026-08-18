@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta property="og:title" content="Quinet Shop" />
+	<meta property="og:description" content="Tienda virtual de servicios, subscripciones, juegos y recargas digitales." />
+	<meta property="og:image" content="https://ci3.googleusercontent.com/meips/ADKq_NboHSFUdmCApe9AffaxWp0EBfhx--HXAr-Tr15o8JfkBOhvlKDqvR2sfkrz-z6bz3C5QJEAEiD7pYXVlW5Fd_FuwdGk18-NJVKLILsehIbQgJjN7HCI9VUTpEGShKadZFfQh_MbxLEF3SDdvTE-301mch0WWuZz_Tf5r1KOIIrg82aTJkxqxHg8IfVw6yPiTmUpnWbQ6yxvrFR7SarP-sPwVK0TOQp1wdk=s0-d-e1-ft#https://firebasestorage.googleapis.com/v0/b/quinet-5677c.firebasestorage.app/o/quinetshop.png?alt=media&token=9f6ed18f-ca44-4789-9ff1-e009995f6118" />
+	<meta property="og:url" content="https://quinet.shop/" />
+    <meta property="og:type" content="website" />
+    <title>Quinet // Store</title>
+    <link rel="icon" type="image/png" href="https://alkyktnfhjtaxisykxfp.supabase.co/storage/v1/object/public/products/logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+:root { 
+    --bg: #050505; 
+    --accent: #ffffff; 
+    --glass: rgba(255, 255, 255, 0.03); 
+    --radius: 30px; 
+    --neon: #00b4d4; 
+    --error: #ff4444;
+    --whatsapp: #25D366;
+}
+
+body { 
+    font-family: 'Space Mono', monospace; 
+    background: var(--bg); 
+    color: #fff; 
+    margin: 0; 
+    padding: 20px; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    min-height: 100vh; 
+    overflow-x: hidden; 
+    position: relative;
+}
+
+@keyframes zoomIn { 
+    from { opacity: 0; transform: scale(0.95); } 
+    to { opacity: 1; transform: scale(1); } 
+}
+
+@keyframes slideDown { 
+    from { opacity: 0; transform: translateY(-20px); } 
+    to { opacity: 1; transform: translateY(0); } 
+}
+
+header { 
+    width: 100%; 
+    max-width: 1200px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 40px; 
+    padding: 10px 40px; 
+    border-bottom: 1px solid rgba(255,255,255,0.05); 
+    box-sizing: border-box;
+    position: relative;
+}
+
+.logo-box { display: flex; align-items: center; gap: 15px; }
+.logo-img { width: 50px; height: 50px; object-fit: contain; }
+
+.glass { 
+    background: var(--glass); 
+    backdrop-filter: blur(15px); 
+    border: 1px solid rgba(255,255,255,0.1); 
+    border-radius: var(--radius); 
+    padding: 25px; 
+}
+
+#nav-tools { display: flex; align-items: center; gap: 15px; }
+.bcv-box { font-size: 0.9rem; color: var(--neon); border-right: 1px solid #333; padding-right: 15px; display: flex; flex-direction: column; align-items: flex-end; line-height: 1.2; }
+.user-display { font-size: 0.7rem; color: #aaa; text-transform: uppercase; border-right: 1px solid #333; padding-right: 15px; }
+
+button { 
+    padding: 10px 20px; 
+    border-radius: 40px; 
+    border: 1px solid #fff; 
+    background: transparent; 
+    color: #fff; 
+    cursor: pointer; 
+    font-family: 'Space Mono'; 
+    transition: 0.3s; 
+    font-size: 0.7rem; 
+    font-weight: bold; 
+}
+button:hover { background: #fff; color: #000; transform: translateY(-2px); }
+
+/* --- BOTONES FLOTANTES --- */
+.floating-btn { 
+    position: fixed; 
+    right: 25px; 
+    width: 60px; 
+    height: 60px; 
+    border-radius: 50%; 
+    background: var(--glass); 
+    border: 1px solid rgba(255,255,255,0.2); 
+    backdrop-filter: blur(10px); 
+    cursor: pointer; 
+    z-index: 3000; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    transition: 0.3s; 
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5); 
+    text-decoration: none; /* Para el enlace de whatsapp */
+}
+.floating-btn:hover { transform: scale(1.1); border-color: var(--neon); box-shadow: 0 0 15px var(--neon); }
+
+#floating-chat-btn { bottom: 25px; }
+#floating-chat-btn img { width: 35px; height: 35px; object-fit: contain; }
+
+#floating-info-btn { bottom: 100px; font-size: 1.5rem; font-weight: bold; color: #fff; border-color: #fff; }
+#floating-info-btn:hover { background: #fff; color: #000; border-color: #fff; box-shadow: 0 0 15px #fff; }
+
+#floating-whatsapp-btn { bottom: 175px; border-color: var(--whatsapp); }
+#floating-whatsapp-btn svg { fill: #fff; width: 30px; height: 30px; transition: 0.3s; }
+#floating-whatsapp-btn:hover { background: var(--whatsapp); border-color: var(--whatsapp); box-shadow: 0 0 20px var(--whatsapp); }
+
+.products-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(300px, 350px)); 
+    gap: 30px;  
+    width: 100%; 
+    max-width: 1200px; 
+    justify-content: center; 
+    margin: 0 auto; 
+}
+
+.product-card { 
+    padding: 25px; 
+    transition: 0.3s; 
+    border: 1px solid rgba(255,255,255,0.05); 
+    text-align: center; 
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.product-card h3 { margin: 15px 0 5px 0; }
+
+.product-img { 
+    width: 100%; 
+    height: 200px; 
+    object-fit: cover; 
+    border-radius: 15px; 
+    margin-bottom: 10px; 
+}
+
+/* --- ESTILOS DE ORDENES --- */
+.order-card {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 15px;
+    position: relative;
+}
+.status-badge { font-size: 0.65rem; padding: 3px 10px; border-radius: 4px; font-weight: bold; float: right; }
+.status-PENDIENTE { background: #ffbb33; color: #000; }
+.status-EN_PROCESO { background: #33b5e5; color: #fff; }
+.status-COMPLETADO { background: #00C851; color: #fff; }
+
+.order-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    justify-content: flex-end;
+}
+.btn-small {
+    padding: 5px 15px;
+    font-size: 0.6rem;
+}
+
+/* --- CHAT --- */
+#chat-window { height: 350px; overflow-y: auto; margin-bottom: 15px; padding: 10px; display: flex; flex-direction: column; gap: 10px; }
+.msg { padding: 12px; border-radius: 15px; max-width: 85%; font-size: 0.75rem; line-height: 1.4; white-space: pre-line; }
+.msg b { color: var(--neon); }
+.user { align-self: flex-end; background: #fff; color: #000; }
+.admin { align-self: flex-start; border: 1px solid #444; background: rgba(255,255,255,0.02); }
+
+.chat-controls { display: flex; gap: 10px; align-items: center; }
+.btn-attach { background: var(--glass); border: 1px solid #444; color: #fff; width: 45px; height: 45px; border-radius: 12px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 1.2rem; }
+
+input { 
+    width: 100%; 
+    padding: 14px; 
+    margin: 5px 0; 
+    background: rgba(255,255,255,0.05); 
+    border: 1px solid #333; 
+    border-radius: 12px; 
+    color: #fff; 
+    font-family: 'Space Mono'; 
+    box-sizing: border-box; 
+    outline: none; 
+}
+
+/* --- MODALES --- */
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); display: none; justify-content: center; align-items: center; z-index: 5000; }
+
+/* --- SECCIONES --- */
+.section { 
+    display: none; 
+    width: 100%; 
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-bottom: 60px; /* Espacio para el footer */
+}
+.active { display: block; animation: zoomIn 0.4s ease; }
+
+/* --- CARRITO --- */
+#cart-btn-container { position: relative; }
+#cart-badge { 
+    position: absolute; top: -5px; right: -5px; 
+    background: var(--neon); color: #000; 
+    border-radius: 50%; width: 18px; height: 18px; 
+    font-size: 0.6rem; display: flex; justify-content: center; align-items: center; 
+    font-weight: bold; display: none;
+}
+.cart-item { 
+    display: flex; justify-content: space-between; align-items: center; 
+    padding: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); 
+    font-size: 0.8rem; 
+}
+.cart-total { 
+    margin-top: 20px; font-size: 1.2rem; color: var(--neon); 
+    text-align: right; border-top: 2px solid #333; padding-top: 10px; 
+}
+
+/* --- TOASTS --- */
+#toast-container {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 90%;
+    max-width: 400px;
+}
+.toast {
+    background: rgba(10, 10, 10, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--neon);
+    color: #fff;
+    padding: 15px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+    animation: slideDown 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.toast.error { border-color: var(--error); }
+.toast.error span { color: var(--error); font-weight: bold; margin-right: 10px;}
+.toast.success span { color: var(--neon); font-weight: bold; margin-right: 10px;}
+
+/* --- FOOTER --- */
+footer {
+    width: 100%;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.7rem;
+    color: #666;
+    margin-top: auto;
+    border-top: 1px solid rgba(255,255,255,0.05);
+}
+footer a {
+    color: var(--neon);
+    text-decoration: none;
+    font-weight: bold;
+}
+footer a:hover { text-decoration: underline; }
+
+/* --- RESPONSIVE / MOVIL --- */
+#menu-toggle {
+    display: none; 
+    font-size: 1.2rem;
+    border-color: var(--neon);
+    color: var(--neon);
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 10px 20px;
+        flex-wrap: wrap;
+    }
+
+    #menu-toggle {
+        display: block; 
+    }
+
+    #nav-tools {
+        display: none; 
+        width: 100%;
+        flex-direction: column;
+        gap: 10px;
+        padding: 20px 0;
+        border-top: 1px solid rgba(255,255,255,0.1);
+        margin-top: 10px;
+        animation: slideDown 0.3s ease forwards;
+    }
+
+    #nav-tools.show {
+        display: flex; 
+    }
+
+    .bcv-box, .user-display {
+        border: none;
+        padding: 0;
+        align-items: center;
+        text-align: center;
+        width: 100%;
+    }
+
+    .products-grid {
+        grid-template-columns: 1fr; 
+        padding: 0 10px;
+    }
+
+    .product-card {
+        min-width: unset;
+        max-width: 100%;
+    }
+    
+    button {
+        width: 100%; 
+    }
+}
+    </style>
+</head>
+<body>
+
+    <div id="toast-container"></div>
+
+    <div id="confirm-modal" class="modal-overlay">
+        <div class="glass">
+            <h3 style="margin-top:0; color:var(--neon);">// CONFIRMACIÓN</h3>
+            <p id="confirm-msg" style="font-size: 0.8rem; opacity: 0.8; margin-bottom: 20px;">...</p>
+            <div style="display:flex; gap:10px; justify-content: center;">
+                <button id="btn-confirm-yes" style="background: var(--neon); color: #000; border:none;">ACEPTAR</button>
+                <button id="btn-confirm-no" style="opacity: 0.5;">CANCELAR</button>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <div class="logo-box">
+            <img src="https://alkyktnfhjtaxisykxfp.supabase.co/storage/v1/object/public/products/favicon.png" class="logo-img">
+            <div style="letter-spacing: 2px; font-weight: bold; font-size: 0.8rem; max-width: 250px;">QUINET // SERVICIOS</div>
+        </div>
+
+        <button id="menu-toggle" onclick="toggleMobileMenu()">☰</button>
+
+        <div id="nav-tools">
+            <div id="bcv-container" class="bcv-box" style="display:none;">
+                <span style="color: #aaa; font-size: 0.8rem;">Tasa de Quinet:</span>
+                <span id="usd-rate">-- BS</span>
+            </div>
+            
+            <div id="user-display" class="user-display" style="display:none;"></div>
+            
+            <button id="btnMyOrders" style="display:none; border-color: var(--neon); color: var(--neon);" onclick="goToOrders()">MIS PEDIDOS</button>
+
+            <div id="cart-btn-container">
+                <button onclick="toggleCartModal()">CARRITO</button>
+                <div id="cart-badge">0</div>
+            </div>
+            <button id="btnOpenAuth" onclick="openAuth()">ACCEDER</button>
+            <button id="btnLogout" style="display:none; border-color: #ff4444; color: #ff4444;">SALIR</button>
+            <a href="admin.html" id="btnAdminPanel" style="display:none; text-decoration:none;"><button style="background:#fff; color:#000;">CONSOLE</button></a>
+        </div>
+    </header>
+
+    <script>
+        function toggleMobileMenu() {
+            const nav = document.getElementById('nav-tools');
+            nav.classList.toggle('show');
+            const btn = document.getElementById('menu-toggle');
+            btn.innerText = nav.classList.contains('show') ? '✕' : '☰';
+        }
+
+        document.querySelectorAll('#nav-tools button').forEach(button => {
+            button.addEventListener('click', () => {
+                if(window.innerWidth <= 768) {
+                    document.getElementById('nav-tools').classList.remove('show');
+                    document.getElementById('menu-toggle').innerText = '☰';
+                }
+            });
+        });
+    </script>
+
+    <div id="floating-chat-btn" class="floating-btn" onclick="toggleChatFloating()">
+        <img src="https://alkyktnfhjtaxisykxfp.supabase.co/storage/v1/object/public/products/favicon.png">
+    </div>
+
+    <div id="floating-info-btn" class="floating-btn" onclick="goToInfo()">
+        !
+    </div>
+
+    <a href="https://wa.me/584228328706?text=Hola!%20Vengo%20de%20la%20p%C3%A1gina%20web%20y%20quisiera%20m%C3%A1s%20informaci%C3%B3n." target="_blank" id="floating-whatsapp-btn" class="floating-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l121.7-31.9c32.4 17.7 68.9 27 105.6 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+    </a>
+
+    <section id="shop-sec" class="section active">
+        <div class="products-grid" id="products-container"></div>
+    </section>
+
+    <section id="info-sec" class="section">
+        <div style="max-width: 800px; margin: auto;">
+             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+                <h2 style="margin:0; color: #fff;">// INFORMACIÓN</h2>
+                <button onclick="goToShop()">VOLVER A TIENDA</button>
+            </div>
+            <div class="glass" style="min-height: 300px;">
+                <p style="opacity: 0.5;">Quinet shop es una tienda virtual de servicios de streaming, juegos y recargas de plataformas digitales, todo en bolivares venezolanos, con pago movil y al mejor precio, la tasa es 0,5% sobre el valor del dólar para poder garantiza la compra de dolares digitales y el mantenimiento de este emprendimiento. Quinet Shop es un pequeño emprendimiento de un joven llamado Jhoseph, cuyo alias es Eddie, por favor, recomienda la página y el emprendimiento para poder seguir creciendo juntos. De antemano, gracias por confiar en Quinet.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="orders-sec" class="section">
+        <div style="max-width: 800px; margin: auto;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+                <h2 style="margin:0; color: var(--neon);">// HISTORIAL DE PEDIDOS</h2>
+                <button onclick="goToShop()">VOLVER A TIENDA</button>
+            </div>
+            <div id="orders-list-client" class="glass">
+                <p style="text-align:center; opacity:0.5;">Cargando pedidos...</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="chat-sec" class="section" style="max-width: 500px; margin: auto;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+            <span style="font-size: 0.7rem; opacity: 0.6;">// CHAT DEL CLIENTE</span>
+            
+            <div style="display:flex; gap:5px;">
+                <button onclick="deleteCurrentChat()" style="border-color: #ff4444; color: #ff4444; font-size: 0.6rem; padding: 5px 12px;">ELIMINAR</button>
+                <button id="btnCancelOrder" style="border-color: #fff; color: #fff; font-size: 0.6rem; padding: 5px 12px;">CERRAR</button>
+            </div>
+        </div>
+        <div id="chat-window"></div>
+        <div class="chat-controls">
+            <label class="btn-attach">
+                <input type="file" id="chat-file" style="display:none;" accept="image/*">
+                +
+            </label>
+            <input type="text" id="chat-input" placeholder="Mensaje...">
+            <button id="btnSend" style="width: 80px;">OK</button>
+        </div>
+        <button onclick="goToShop()" style="margin-top: 20px; width: 100%; border: none; opacity: 0.4; font-size: 0.6rem;">REGRESAR A TIENDA</button>
+    </section>
+
+    <div id="cart-modal" class="modal-overlay">
+        <div class="glass" style="width: 400px; max-width: 90%;">
+            <h2 style="margin-top:0;">// TU CARRITO</h2>
+            <div id="cart-items-list" style="max-height: 300px; overflow-y: auto;">
+                <p style="text-align:center; opacity:0.5;">Tu carrito está vacío</p>
+            </div>
+            <div class="cart-total" id="cart-total-display">Total: $0.00</div>
+            <div id="cart-total-bs" style="text-align:right; font-size:0.8rem; color:#aaa; margin-bottom:10px;">(0.00 BS)</div>
+            
+            <button onclick="checkoutCart()" style="width:100%; margin-top:15px; background:var(--neon); color:#000; border:none;">FINALIZAR COMPRA</button>
+            <button onclick="toggleCartModal()" style="width:100%; margin-top:10px; border:none; opacity:0.5;">SEGUIR COMPRANDO</button>
+        </div>
+    </div>
+
+    <div id="auth-sec" class="modal-overlay">
+        <div class="glass" style="width: 320px; text-align: center;">
+            <h2 id="auth-title">// LOGIN</h2>
+            
+            <div id="field-username" style="display:none;">
+                <input type="text" id="auth-user" placeholder="NOMBRE DE USUARIO" style="width:100%; margin-bottom:10px;">
+            </div>
+
+            <input type="email" id="auth-email" placeholder="EMAIL / USUARIO" style="width:100%; margin-bottom:10px;">
+            
+            <div style="position: relative; width: 100%; margin-bottom: 10px;">
+                <input type="password" id="auth-pass" placeholder="PASSWORD" style="width: 100%; padding-right: 40px; box-sizing: border-box;">
+                <span id="toggle-password-vis" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); cursor: pointer; font-size: 1rem; opacity: 0.4; color: white; user-select: none;">
+                    👁
+                </span>
+            </div>
+            
+            <div id="forgot-pass-link" style="text-align: right; margin-bottom: 15px;">
+                <span style="font-size: 0.6rem; cursor: pointer; opacity: 0.6; text-decoration: underline;">¿Olvidaste tu contraseña?</span>
+            </div>
+		
+            <button id="btnPrimaryAuth" style="width:100%; margin-top:15px;">CONFIRMAR</button>
+            
+            <!-- BOTÓN DE GOOGLE -->
+            <button id="btnGoogleAuth" style="width:100%; margin-top:10px; background: #fff; color: #000; border: none; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                <svg width="15" height="15" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.13 0-5.78-2.11-6.73-4.96H1.19v3.15C3.17 21.31 7.27 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.24c-.25-.72-.38-1.49-.38-2.24s.13-1.52.38-2.24V6.6H1.19C.43 8.13 0 9.87 0 12s.43 3.87 1.19 5.4l4.08-3.16z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.27 0 3.17 2.69 1.19 6.6l4.08 3.15c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
+                ACCEDER CON GOOGLE
+            </button>
+            
+            <p id="toggleAuth" style="font-size: 0.6rem; cursor: pointer; margin-top: 20px; opacity: 0.6;">
+                ¿No tienes cuenta? Regístrate aquí
+            </p>
+            <button onclick="document.getElementById('auth-sec').style.display='none'" style="border:none; margin-top:10px; font-size: 0.6rem; opacity: 0.4;">CERRAR</button>
+        </div>
+    </div>
+
+    <footer>
+        Desarrollado por <a href="https://github.com/EddieDevs" target="_blank">EddieDevs</a> © Copyright 2026
+    </footer>
+
+    <!-- LÓGICA DE SUPABASE -->
+    <script type="module">
+        import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+        // --- CREDENCIALES DE SUPABASE ---
+        const SUPABASE_URL = '';
+        const SUPABASE_ANON_KEY = '';
+        const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+		
+        const ADMIN_UID = ""; // 
+        
+        let currentTasa = 0; 
+        let isLoginMode = true;
+        let cart = []; 
+        let currentUser = null;
+        let ordersChannel = null;
+        let messagesChannel = null;
+
+        const passInput = document.getElementById('auth-pass');
+        const toggleBtn = document.getElementById('toggle-password-vis');
+
+        toggleBtn.onclick = () => {
+            const isPassword = passInput.type === 'password';
+            passInput.type = isPassword ? 'text' : 'password';
+            toggleBtn.innerText = isPassword ? '✕' : '👁';
+            toggleBtn.style.opacity = isPassword ? '0.8' : '0.4';
+        };
+
+        window.showToast = (msg, isError = false) => {
+            const container = document.getElementById('toast-container');
+            if(!container) return;
+            const div = document.createElement('div');
+            div.className = `toast ${isError ? 'error' : 'success'}`;
+            div.innerHTML = `<div><span>${isError ? 'ERROR' : 'OK'}</span> ${msg}</div>`;
+            container.appendChild(div);
+            setTimeout(() => {
+                div.style.opacity = '0';
+                div.style.transform = 'translateY(-20px)';
+                setTimeout(() => div.remove(), 300);
+            }, 3500);
+        };
+
+        window.deleteCurrentChat = () => {
+            if(!currentUser) return;
+            customConfirm("¿Estás seguro de que deseas ELIMINAR todo el historial de este chat? No se puede deshacer.", async () => {
+                try {
+                    await supabase.from('chats').delete().eq('id', currentUser.id);
+                    document.getElementById('chat-window').innerHTML = ""; 
+                    goToShop(); 
+                    showToast("Chat eliminado correctamente.");
+                } catch (e) {
+                    console.error(e);
+                    showToast("Error al eliminar el chat.", true);
+                }
+            });
+        };
+
+        window.openAuth = () => { document.getElementById('auth-sec').style.display = 'flex'; };
+
+        window.customConfirm = (message, onConfirm) => {
+            const modal = document.getElementById('confirm-modal');
+            const msgEl = document.getElementById('confirm-msg');
+            const btnYes = document.getElementById('btn-confirm-yes');
+            const btnNo = document.getElementById('btn-confirm-no');
+            msgEl.innerText = message;
+            modal.style.display = 'flex';
+            btnYes.onclick = null;
+            btnNo.onclick = null;
+            btnYes.onclick = () => { modal.style.display = 'none'; onConfirm(); };
+            btnNo.onclick = () => { modal.style.display = 'none'; };
+        };
+
+        async function fetchExchangeRate() {
+            try {
+                const res = await fetch('https://ve.dolarapi.com/v1/dolares/oficial');
+                const data = await res.json();
+                currentTasa = data.promedio * 1.5;
+                const rateEl = document.getElementById('usd-rate');
+                if (rateEl) rateEl.innerText = `${currentTasa.toFixed(2)} BS`;
+                const bcvCont = document.getElementById('bcv-container');
+                if (bcvCont) bcvCont.style.display = "flex";
+            } catch (e) {
+                console.error("Error al obtener tasa:", e);
+                currentTasa = 0; 
+            }
+            loadProducts();
+        }
+
+        // --- AUTH SUPABASE ---
+        supabase.auth.onAuthStateChange((event, session) => {
+            currentUser = session?.user || null;
+            if (currentUser) {
+                const displayEl = document.getElementById('user-display');
+                displayEl.innerText = currentUser.user_metadata?.display_name || currentUser.email.split('@')[0];
+                displayEl.style.display = "block";
+                document.getElementById('btnOpenAuth').style.display = "none";
+                document.getElementById('btnLogout').style.display = "block";
+                document.getElementById('btnMyOrders').style.display = "block"; 
+                
+                if (currentUser.id === ADMIN_UID) document.getElementById('btnAdminPanel').style.display = "block";
+                
+                loadUserOrders(currentUser.id);
+            } else {
+                document.getElementById('user-display').style.display = "none";
+                document.getElementById('btnMyOrders').style.display = "none";
+            }
+        });
+
+        // Revisar si ya hay sesión al cargar
+        supabase.auth.getSession().then(({ data: { session } }) => {
+            if(session) currentUser = session.user;
+        });
+
+        // --- SISTEMA DE PEDIDOS ---
+        async function fetchOrders(uid) {
+            const { data, error } = await supabase.from('orders').select('*').eq('user_id', uid).order('created_at', { ascending: false });
+            const list = document.getElementById('orders-list-client');
+            list.innerHTML = "";
+            
+            if(!data || data.length === 0) {
+                list.innerHTML = "<p style='text-align:center; opacity:0.5;'>No has realizado pedidos aún.</p>";
+                return;
+            }
+
+            data.forEach(o => {
+                let dateStr = o.created_at ? new Date(o.created_at).toLocaleDateString() : "Reciente";
+                let productsStr = Array.isArray(o.products) ? o.products.join(", ") : o.products;
+                let statusLabel = o.status.replace('_', ' ');
+
+                let totalUSD = Number(o.total);
+                let approxVES = currentTasa > 0 ? (totalUSD * currentTasa).toFixed(2) : "Calculando...";
+
+                list.innerHTML += `
+                    <div class="order-card">
+                        <span class="status-badge status-${o.status}">${statusLabel}</span>
+                        <div style="color:var(--neon); font-weight:bold; font-size:1.1rem; margin-bottom:5px;">${o.order_number || 'S/N'}</div>
+                        <div style="font-size:0.8rem; opacity:0.8; margin-bottom:10px;">${dateStr}</div>
+                        <div style="font-size:0.9rem; margin-bottom:5px;"><b>Productos:</b> ${productsStr}</div>
+                        <div style="font-size:0.9rem;"><b>Total:</b> <span style="color:#00C851">$${totalUSD.toFixed(2)}</span> <small>(${approxVES} BS)</small></div>
+                        
+                        <div class="order-actions">
+                            <button class="btn-small" style="background:#fff; color:#000;" onclick="goToChatSection()">CHATEAR</button>
+                            <button class="btn-small" style="border-color:#ff4444; color:#ff4444;" onclick="deleteOrderClient('${o.id}')">ELIMINAR</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function loadUserOrders(uid) {
+            fetchOrders(uid);
+            if(ordersChannel) supabase.removeChannel(ordersChannel);
+            ordersChannel = supabase.channel('client-orders')
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'orders', filter: `user_id=eq.${uid}` }, () => {
+                    fetchOrders(uid);
+                }).subscribe();
+        }
+
+        window.deleteOrderClient = (orderId) => {
+            customConfirm("¿Estás seguro de que quieres eliminar este pedido del historial?", async () => {
+                try {
+                    await supabase.from('orders').delete().eq('id', orderId);
+                    showToast("Pedido eliminado correctamente.");
+                } catch(e) {
+                    showToast("Error al eliminar pedido.", true);
+                }
+            });
+        };
+
+        window.goToChatSection = () => {
+             document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+             document.getElementById('chat-sec').classList.add('active');
+        }
+
+        window.goToOrders = () => {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById('orders-sec').classList.add('active');
+        };
+
+        // --- COMPRA DIRECTA ---
+        window.buyNow = async (name, priceUSD) => {
+            if(!currentUser) { openAuth(); return; }
+            let priceBS = (parseFloat(priceUSD) * currentTasa).toFixed(2);
+            customConfirm(`¿Confirmar compra inmediata de: ${name}?\nTotal: $${priceUSD} (${priceBS} BS)`, async () => {
+                try {
+                    const orderNumber = "#ORD-" + Math.floor(100000 + Math.random() * 900000);
+                    
+                    await supabase.from('orders').insert([{
+                        user_id: currentUser.id,
+                        user_name: currentUser.user_metadata?.display_name || currentUser.email,
+                        user_email: currentUser.email,
+                        products: [name], 
+                        total: parseFloat(priceUSD),
+                        status: "PENDIENTE",
+                        order_number: orderNumber
+                    }]);
+
+                    startChat(name, priceUSD, orderNumber);
+                    showToast("¡Pedido Creado! Comunicate en el chat.");
+                } catch(e) {
+                    console.error(e);
+                    showToast("Error al procesar compra.", true);
+                }
+            });
+        };
+
+document.getElementById('btnGoogleAuth').onclick = async () => {
+            const { error } = await supabase.auth.signInWithOAuth({
+                provider: 'google',
+                options: {
+                    redirectTo: window.location.origin
+                }
+            });
+            if (error) {
+                showToast("Error al iniciar con Google: " + error.message, true);
+            }
+        };
+
+        // --- CARRITO ---
+        window.addToCart = (name, priceUSD) => {
+            cart.push({ name, price: parseFloat(priceUSD) });
+            updateCartCount();
+            showToast(`"${name}" agregado al carrito.`);
+        };
+
+        function updateCartCount() {
+            const badge = document.getElementById('cart-badge');
+            if(!badge) return;
+            badge.innerText = cart.length;
+            badge.style.display = cart.length > 0 ? 'flex' : 'none';
+        }
+
+        window.toggleCartModal = () => {
+            const modal = document.getElementById('cart-modal');
+            const list = document.getElementById('cart-items-list');
+            const totalDisplay = document.getElementById('cart-total-display');
+            const totalBsDisplay = document.getElementById('cart-total-bs');
+            
+            if (modal.style.display === 'flex') {
+                modal.style.display = 'none';
+            } else {
+                modal.style.display = 'flex';
+                list.innerHTML = "";
+                let totalUSD = 0;
+                
+                if(cart.length === 0) {
+                    list.innerHTML = '<p style="text-align:center; opacity:0.5;">Tu carrito está vacío</p>';
+                    totalDisplay.innerText = "Total: $0.00";
+                    totalBsDisplay.innerText = "(0.00 BS)";
+                } else {
+                    cart.forEach((item, index) => {
+                        totalUSD += item.price;
+                        list.innerHTML += `
+                            <div class="cart-item">
+                                <span>${item.name}</span>
+                                <div>
+                                    <span>$${item.price}</span>
+                                    <button onclick="removeFromCart(${index})" style="padding:2px 6px; margin-left:10px; border-color:#ff4444; color:#ff4444;">x</button>
+                                </div>
+                            </div>`;
+                    });
+                    totalDisplay.innerText = `Total: $${totalUSD.toFixed(2)}`;
+                    let totalBS = (totalUSD * currentTasa).toFixed(2);
+                    totalBsDisplay.innerText = `(${totalBS} BS)`;
+                }
+            }
+        };
+
+        window.removeFromCart = (index) => {
+            cart.splice(index, 1);
+            window.toggleCartModal();
+            updateCartCount();
+        };
+
+        window.checkoutCart = async () => {
+            if (cart.length === 0) return showToast("El carrito está vacío", true);
+            if(!currentUser) { 
+                document.getElementById('cart-modal').style.display = 'none';
+                openAuth(); 
+                return; 
+            }
+
+            let totalUSD = 0;
+            let productNames = [];
+            cart.forEach(p => {
+                totalUSD += p.price;
+                productNames.push(p.name);
+            });
+
+            const orderNumber = "#ORD-" + Math.floor(100000 + Math.random() * 900000);
+
+            try {
+                await supabase.from('orders').insert([{
+                    user_id: currentUser.id,
+                    user_name: currentUser.user_metadata?.display_name || currentUser.email,
+                    user_email: currentUser.email,
+                    products: productNames,
+                    total: totalUSD,
+                    status: "PENDIENTE",
+                    order_number: orderNumber
+                }]);
+
+                const joinedNames = productNames.join(" + ");
+                document.getElementById('cart-modal').style.display = 'none';
+                
+                startChat(joinedNames, totalUSD.toFixed(2), orderNumber);
+                
+                cart = []; 
+                updateCartCount();
+                showToast("¡Pedido Creado Correctamente!");
+                
+            } catch(e) {
+                console.error(e);
+                showToast("Error al crear el pedido.", true);
+            }
+        };
+
+        document.getElementById('forgot-pass-link').onclick = async () => {
+            const emailInput = document.getElementById('auth-email');
+            const email = emailInput.value.trim();
+            if (!email) {
+                return showToast("⚠️ Escribe tu correo arriba primero.", true);
+            }
+            document.getElementById('auth-sec').style.display = "none";
+            customConfirm(`¿Enviar correo de recuperación a: ${email}?`, async () => {
+                try {
+                    const { error } = await supabase.auth.resetPasswordForEmail(email);
+                    if(error) throw error;
+                    showToast("✅ Correo enviado. Revisa tu bandeja.");
+                } catch (err) {
+                    showToast("Error: " + err.message, true);
+                }
+            });
+        };
+
+        document.getElementById('btnPrimaryAuth').onclick = async () => {
+            const email = document.getElementById('auth-email').value;
+            const pass = passInput.value;
+            const username = document.getElementById('auth-user').value;
+
+            if(!email || !pass) return showToast("Completa los campos.", true);
+
+            try {
+                if (isLoginMode) {
+                    const { error } = await supabase.auth.signInWithPassword({ email, password: pass });
+                    if(error) throw error;
+                    showToast("Sesión iniciada correctamente.");
+                } else {
+                    if(!username) return showToast("Ingresa un nombre de usuario.", true);
+                    const { error } = await supabase.auth.signUp({ 
+                        email, 
+                        password: pass,
+                        options: { data: { display_name: username } }
+                    });
+                    if(error) throw error;
+                    showToast("Cuenta creada con éxito, revisa tu correo.");
+                }
+                document.getElementById('auth-sec').style.display = "none"; 
+            } catch (err) { 
+                showToast("Error: " + err.message, true); 
+            }
+        };
+        
+        document.getElementById('toggleAuth').onclick = () => {
+            isLoginMode = !isLoginMode;
+            document.getElementById('auth-title').innerText = isLoginMode ? "// LOGIN" : "// REGISTRO";
+            document.getElementById('field-username').style.display = isLoginMode ? "none" : "block";
+            document.getElementById('forgot-pass-link').style.display = isLoginMode ? "block" : "none";
+            document.getElementById('toggleAuth').innerText = isLoginMode ? 
+                "¿No tienes cuenta? Regístrate aquí" : 
+                "¿Ya tienes cuenta? Inicia sesión";
+        };
+
+        window.goToShop = () => {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById('shop-sec').classList.add('active');
+        };
+
+        window.goToInfo = () => {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById('info-sec').classList.add('active');
+        };
+
+        // --- LÓGICA CHAT ---
+        window.startChat = async (pname, ppriceUSD, orderRef = null) => {
+            if(!currentUser) { openAuth(); return; }
+
+            let initialMessage = "Buenas, en breve un administrador se contactará con usted.";
+            
+            if (orderRef) {
+                let totalVES = (parseFloat(ppriceUSD) * currentTasa).toFixed(2);
+                initialMessage = `SOLICITUD DE PEDIDO: **${orderRef}**\n\nItems: **${pname}**\nTotal: **$${ppriceUSD}** (${totalVES} BS)\n\nDatos de pago:\n• Banco: **0191 BNC**\n• Teléfono: **0424-8389788**\n• Cédula: **33727699**\n\nAdjunta tu comprobante aquí.`;
+            }
+
+            let chatData = {
+                id: currentUser.id,
+                user_name: currentUser.user_metadata?.display_name || currentUser.email,
+                product: pname,
+                updated_at: new Date().toISOString()
+            };
+            if(orderRef) chatData.order_number = orderRef;
+
+            await supabase.from('chats').upsert(chatData);
+
+            const { data: msgsSnapshot } = await supabase.from('messages').select('id').eq('chat_id', currentUser.id);
+            
+            if (!msgsSnapshot || msgsSnapshot.length === 0 || orderRef) {
+                await supabase.from('messages').insert([{
+                    chat_id: currentUser.id,
+                    text: initialMessage,
+                    sender: "admin"
+                }]);
+            }
+
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById('chat-sec').classList.add('active');
+            loadMessages(currentUser.id);
+        };
+
+        document.getElementById('btnCancelOrder').onclick = () => {
+            goToShop();
+        };
+
+        // --- CARGAR PRODUCTOS ORDENADOS Y CON PRECIOS INVERTIDOS ---
+        async function fetchProductsData() {
+            const { data: productsArray, error } = await supabase.from('products').select('*').order('order_index', { ascending: true });
+            if (error) {
+                console.error("Error cargando productos. Verifica AdBlocker.", error);
+                return;
+            }
+
+            const container = document.getElementById('products-container');
+            if(!container) return;
+            container.innerHTML = "";
+
+            if(productsArray) {
+                productsArray.forEach(p => {
+                    let priceUSD = p.price; 
+                    let priceVES = currentTasa > 0 ? (priceUSD * currentTasa).toFixed(2) : "Calculando...";
+
+                    container.innerHTML += `
+                        <div class="product-card glass">
+                            <img src="${p.image_url}" class="product-img">
+                            <h3>${p.name}</h3>
+                            <p style="font-size:1.1rem; margin-bottom:5px; font-weight:bold;">$${priceUSD}</p>
+                            <p style="color:var(--neon); font-size:0.8rem; margin-top:0;">(${priceVES} BS)</p>
+                            <div style="display:flex; gap:10px;">
+                                <button onclick="addToCart('${p.name}', '${p.price}')" style="flex:1; border-color:var(--neon); color:var(--neon);">+ CARRITO</button>
+                                <button onclick="buyNow('${p.name}', '${p.price}')" style="flex:1;">COMPRAR</button>
+                            </div>
+                        </div>`;
+                });
+            }
+        }
+
+        function loadProducts() {
+            fetchProductsData();
+            supabase.channel('public-products').on('postgres_changes', { event: '*', schema: 'public', table: 'products' }, fetchProductsData).subscribe();
+        }
+
+        document.getElementById('btnSend').onclick = async () => {
+            const input = document.getElementById('chat-input');
+            if(!input.value.trim() || !currentUser) return;
+            try {
+                await supabase.from('messages').insert([{
+                    chat_id: currentUser.id,
+                    text: input.value,
+                    sender: "user"
+                }]);
+                await supabase.from('chats').update({ updated_at: new Date().toISOString() }).eq('id', currentUser.id);
+                input.value = "";
+            } catch(e) { showToast("Error al enviar mensaje", true); }
+        };
+
+        document.getElementById('chat-file').onchange = async (e) => {
+            const file = e.target.files[0];
+            if(!file || !currentUser) return;
+            const label = document.querySelector('.btn-attach');
+            label.innerText = "⏳";
+            try {
+                const path = `${currentUser.id}/${Date.now()}_${file.name}`;
+                const { error } = await supabase.storage.from('comprobantes').upload(path, file);
+                if(error) throw error;
+                
+                const { data } = supabase.storage.from('comprobantes').getPublicUrl(path);
+                
+                await supabase.from('messages').insert([{
+                    chat_id: currentUser.id,
+                    text: "He enviado mi comprobante de pago:",
+                    file_url: data.publicUrl,
+                    sender: "user"
+                }]);
+                showToast("Comprobante enviado");
+            } catch (err) { showToast("Error al subir imagen", true); }
+            label.innerText = "+";
+        };
+
+        async function fetchMessages(uid) {
+            const { data, error } = await supabase.from('messages').select('*').eq('chat_id', uid).order('created_at', { ascending: true });
+            const win = document.getElementById('chat-window');
+            if(!win) return;
+            win.innerHTML = "";
+            if (data) {
+                data.forEach(d => {
+                    const side = d.sender === "admin" ? "admin" : "user";
+                    let text = d.text ? d.text.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>') : "";
+                    let html = `<div class="msg ${side}">${text}`;
+                    if(d.file_url) html += `<img src="${d.file_url}" style="width:100%; border-radius:5px; margin-top:5px; cursor:pointer;" onclick="window.open('${d.file_url}')">`;
+                    win.innerHTML += html + `</div>`;
+                });
+            }
+            win.scrollTop = win.scrollHeight;
+        }
+
+        function loadMessages(uid) {
+            fetchMessages(uid);
+            if(messagesChannel) supabase.removeChannel(messagesChannel);
+            messagesChannel = supabase.channel('chat-msgs')
+                .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages', filter: `chat_id=eq.${uid}` }, () => {
+                    fetchMessages(uid);
+                }).subscribe();
+        }
+
+        window.toggleChatFloating = () => {
+            if(!currentUser) { openAuth(); return; }
+            const isChatActive = document.getElementById('chat-sec').classList.contains('active');
+            if (isChatActive) goToShop();
+            else startChat("Consulta General", "0");
+        };
+
+        document.getElementById('btnLogout').onclick = async () => {
+            await supabase.auth.signOut();
+            location.reload();
+        }
+
+        fetchExchangeRate();
+
+        const chatInput = document.getElementById("chat-input");
+        const btnSendEl = document.getElementById("btnSend");
+
+        chatInput.addEventListener("keydown", function(event) {
+            if (event.key === "Enter" && !event.shiftKey) {
+                event.preventDefault(); 
+                btnSendEl.click();        
+            }
+        });
+    </script>
+</body>
+</html>

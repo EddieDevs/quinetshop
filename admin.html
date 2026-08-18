@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QUINET // ADMIN_PANEL</title>
+    <link rel="icon" type="image/png" href="https://alkyktnfhjtaxisykxfp.supabase.co/storage/v1/object/public/products/logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #050505; --accent: #ffffff; --glass: rgba(255,255,255,0.03); --radius: 25px; --neon: #00b4d4; }
+        body { font-family: 'Space Mono', monospace; background: var(--bg); color: #fff; padding: 20px; margin: 0; min-height: 100vh; }
+        header { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto 30px auto; padding-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .admin-wrapper { max-width: 1200px; margin: auto; }
+        .glass { background: var(--glass); backdrop-filter: blur(15px); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius); padding: 25px; }
+        
+        .tabs-nav { display: flex; gap: 10px; margin-bottom: 20px; overflow-x: auto; padding-bottom: 10px; }
+        .tab-btn { padding: 12px 25px; border-radius: 40px; border: 1px solid rgba(255,255,255,0.1); background: var(--glass); color: #888; cursor: pointer; font-family: 'Space Mono'; font-weight: bold; transition: 0.3s; white-space: nowrap; }
+        .tab-btn.active { border-color: var(--neon); color: var(--neon); background: rgba(0, 180, 212, 0.1); }
+        .tab-content { display: none; animation: fadeIn 0.3s ease; }
+        .tab-content.active { display: block; }
+
+        .chat-layout { display: grid; grid-template-columns: 320px 1fr; gap: 20px; height: 550px; }
+        #chat-list { display: flex; flex-direction: column; gap: 10px; overflow-y: auto; padding-right: 10px; }
+        .chat-item { padding: 15px; background: rgba(255,255,255,0.05); border-radius: 15px; cursor: pointer; transition: 0.3s; border-left: 4px solid transparent; position: relative; }
+        .chat-item:hover { background: rgba(255,255,255,0.08); }
+        .chat-item.active { border-left-color: var(--neon); background: rgba(0, 180, 212, 0.1); }
+        .delete-chat-btn { position: absolute; right: 10px; top: 15px; color: #ff4444; border: none; background: transparent; cursor: pointer; opacity: 0.5; z-index: 10; }
+        
+        #admin-chat-win { height: 400px; overflow-y: auto; margin-bottom: 15px; padding: 15px; display: flex; flex-direction: column; gap: 10px; border-radius: 15px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.05); }
+        .msg { padding: 10px 15px; border-radius: 15px; max-width: 80%; font-size: 0.8rem; line-height: 1.4; white-space: pre-line; }
+        .admin { align-self: flex-end; background: var(--neon); color: #000; border-bottom-right-radius: 2px; }
+        .user { align-self: flex-start; background: rgba(255,255,255,0.1); color: #fff; border-bottom-left-radius: 2px; }
+
+        .status-badge { font-size: 0.7rem; padding: 2px 8px; border-radius: 4px; font-weight: bold; }
+        .status-PENDIENTE { background: #ffbb33; color: #000; }
+        .status-EN_PROCESO { background: #33b5e5; color: #fff; }
+        .status-COMPLETADO { background: #00C851; color: #fff; }
+
+        input, select { width: 100%; padding: 12px; margin: 10px 0; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; color: #fff; font-family: 'Space Mono'; outline: none; box-sizing: border-box; }
+        select { background: #111; }
+        button { padding: 10px 20px; border-radius: 40px; border: 1px solid var(--neon); background: transparent; color: var(--neon); cursor: pointer; font-family: 'Space Mono'; font-weight: bold; transition: 0.3s; }
+        button:hover:not(:disabled) { background: var(--neon); color: #000; }
+        button:disabled { opacity: 0.5; cursor: not-allowed; border-color: #555; color: #555; }
+        .btn-main { background: var(--neon); color: #000; border: none; width: 100%; margin-top: 10px; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div>
+            <h2 style="margin:0;">// CONSOLA_ADMIN</h2>
+            <span style="font-size: 0.6rem; color: #888;">GESTIÓN DE CHATS, PEDIDOS Y PRODUCTOS</span>
+        </div>
+        <a href="index.html"><button>VOLVER A LA TIENDA</button></a>
+    </header>
+
+    <div class="admin-wrapper">
+        <div class="tabs-nav">
+            <button class="tab-btn active" onclick="window.showTab('tab-chats', this)">MENSAJES</button>
+            <button class="tab-btn" onclick="window.showTab('tab-pedidos', this)">PEDIDOS</button>
+            <button class="tab-btn" onclick="window.showTab('tab-productos', this)">PRODUCTOS</button>
+        </div>
+
+        <section id="tab-chats" class="tab-content active glass">
+            <div class="chat-layout">
+                <div id="chat-list"></div>
+                <div id="chat-area">
+                    <div id="chat-placeholder" style="text-align:center; padding-top:150px; color:#444;">
+                        <p>Selecciona un cliente para responder</p>
+                    </div>
+                    <div id="chat-box" style="display: none;">
+                        <div id="admin-chat-win"></div>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="text" id="admin-input" placeholder="Escribe una respuesta...">
+                            <button id="btnAdminSend">ENVIAR</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tab-pedidos" class="tab-content glass">
+            <h3 style="color:var(--neon)">Órdenes Recientes</h3>
+            <div style="margin-bottom:15px; font-size:0.8rem; color:#aaa;">Tasa para cálculos: <span id="admin-rate-display">--</span></div>
+            <div id="orders-list" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap:15px;"></div>
+        </section>
+
+        <section id="tab-productos" class="tab-content glass">
+            <div style="display: grid; grid-template-columns: 350px 1fr; gap: 30px;">
+                <div id="form-container">
+                    <h3 id="form-title">+ Nuevo Producto</h3>
+                    <input type="hidden" id="p-id">
+                    <input type="text" id="p-name" placeholder="Nombre (ej. Spotify)">
+                    
+                    <input type="number" id="p-price" placeholder="Precio ($ USD)">
+                    
+                    <input type="number" id="p-order" placeholder="N° Orden (ej. 1, 2, 3...)">
+                    
+                    <label style="font-size: 0.7rem; color: #888; margin-top: 10px; display: block;">Imagen del producto:</label>
+                    <input type="file" id="p-file" accept="image/*">
+                    <input type="hidden" id="p-img-old"> 
+
+                    <button id="btnSaveProduct" class="btn-main">GUARDAR PRODUCTO</button>
+                    <button id="btnCancelEdit" style="display:none; width:100%; margin-top:10px; border-color:#888; color:#888;">CANCELAR</button>
+                </div>
+                <div>
+                    <h3 style="color:var(--neon)">Inventario Actual (Ordenado)</h3>
+                    <div id="inventory-list" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 15px;"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        window.showTab = function(tabId, btn) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            if(btn) btn.classList.add('active');
+        };
+    </script>
+
+    <!-- LÓGICA DE SUPABASE -->
+    <script type="module">
+        import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+        // --- CREDENCIALES DE SUPABASE ---
+        const SUPABASE_URL = '';
+        const SUPABASE_ANON_KEY = '';
+        const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        let activeChatId = null;
+        let currentChatChannel = null;
+        const ADMIN_UID = ""; // CAMBIA ESTO POR TU NUEVO UID EN SUPABASE
+        let adminRate = 0;
+
+        // VERIFICAR QUE SEAS ADMIN
+        supabase.auth.getSession().then(({ data: { session } }) => {
+            if (!session || session.user.id !== ADMIN_UID) {
+                document.body.innerHTML = "<h2 style='text-align:center; margin-top:50px;'>ACCESO DENEGADO<br><small>No tienes permisos de administrador</small></h2>";
+            } else {
+                console.log("Admin logueado correctamente");
+                fetchAdminRate();
+                initAdmin();
+            }
+        });
+
+        async function fetchAdminRate() {
+            try {
+                const res = await fetch('https://ve.dolarapi.com/v1/dolares/oficial');
+                const data = await res.json();
+                adminRate = data.promedio * 1.56;
+                document.getElementById('admin-rate-display').innerText = adminRate.toFixed(2) + " BS/USD";
+            } catch(e) {
+                console.log("Error tasa admin");
+            }
+        }
+
+        async function fetchChatsData() {
+            const { data: chats, error } = await supabase.from('chats').select('*').order('updated_at', { ascending: false });
+            if(error) return;
+            const list = document.getElementById('chat-list');
+            list.innerHTML = "";
+            chats.forEach(chat => {
+                const div = document.createElement('div');
+                div.className = `chat-item ${activeChatId === chat.id ? 'active' : ''}`;
+                div.innerHTML = `
+                    <div onclick="window.openChat('${chat.id}')" style="width: 100%;">
+                        <strong style="font-size:0.8rem">${chat.user_name || 'Usuario'}</strong><br>
+                        <small style="opacity:0.6">${chat.order_number ? chat.order_number : (chat.product || 'Consulta')}</small>
+                    </div>
+                    <button class="delete-chat-btn" onclick="window.deleteChat('${chat.id}', event)">✕</button>
+                `;
+                list.appendChild(div);
+            });
+        }
+
+        async function fetchProductsData() {
+            const { data: productsArray, error } = await supabase.from('products').select('*').order('order_index', { ascending: true });
+            if(error) return;
+            const list = document.getElementById('inventory-list');
+            list.innerHTML = "";
+            productsArray.forEach(p => {
+                const ordenVisual = (p.order_index !== null && p.order_index !== undefined && p.order_index !== "") ? p.order_index : '---'; 
+                
+                list.innerHTML += `
+                    <div class="glass" style="padding:15px; text-align:center; border-radius:15px; position:relative;">
+                        <span style="position:absolute; top:5px; left:10px; font-size:0.6rem; color:#888;">#${ordenVisual}</span>
+                        <img src="${p.image_url}" style="width:100%; height:80px; object-fit:cover; border-radius:10px; margin-bottom:10px;">
+                        <p style="font-size:0.7rem; margin:5px 0;"><strong>${p.name}</strong><br>$${p.price}</p>
+                        <div style="display:flex; gap:5px;">
+                            <button onclick="window.loadProductToEdit('${p.id}', '${p.name}', ${p.price}, '${p.image_url}', '${p.order_index || ''}')" style="font-size:0.5rem; flex:1; padding:5px;">EDITAR</button>
+                            <button onclick="window.deleteProduct('${p.id}')" style="font-size:0.5rem; color:#ff4444; border-color:#ff4444; padding:5px;">X</button>
+                        </div>
+                    </div>`;
+            });
+        }
+
+        async function fetchOrdersData() {
+            const { data: orders, error } = await supabase.from('orders').select('*').order('created_at', { ascending: false });
+            if(error) return;
+            const list = document.getElementById('orders-list');
+            list.innerHTML = "";
+            if (!orders || orders.length === 0) {
+                list.innerHTML = "<p style='opacity:0.5;'>No hay pedidos registrados.</p>";
+                return;
+            }
+            orders.forEach(o => {
+                let productsDisplay = Array.isArray(o.products) ? o.products.join(", ") : (o.products || "N/A");
+                let statusClass = `status-${o.status}`;
+                let statusLabel = o.status.replace('_', ' ');
+                
+                let totalUSD = Number(o.total);
+                let approxVES = adminRate > 0 ? (totalUSD * adminRate).toFixed(2) : "Calculando...";
+
+                list.innerHTML += `
+                    <div style="background:rgba(255,255,255,0.03); padding:20px; border-radius:20px; border:1px solid rgba(255,255,255,0.1);">
+                        <div style="display:flex; justify-content:space-between; margin-bottom:10px; align-items:center;">
+                            <strong style="color:var(--neon)">${o.order_number || 'S/N'}</strong>
+                            <span class="status-badge ${statusClass}">${statusLabel}</span>
+                        </div>
+                        <p style="font-size:0.8rem; line-height:1.6;">
+                            <b>Cliente:</b> ${o.user_name}<br>
+                            <b>Email:</b> <span style="color:var(--neon);">${o.user_email || 'No registrado'}</span><br>
+                            <b>Items:</b> ${productsDisplay}<br>
+                            <b>Total USD:</b> <span style="color:#00C851">$${totalUSD.toFixed(2)}</span><br>
+                            <b>Aprox BS:</b> ${approxVES} BS
+                        </p>
+                        <label style="font-size:0.6rem; color:#aaa;">ACTUALIZAR ESTADO:</label>
+                        <select onchange="window.updateOrderStatus('${o.id}', this.value)" style="margin-top:5px;">
+                            <option value="PENDIENTE" ${o.status==='PENDIENTE'?'selected':''}>PENDIENTE</option>
+                            <option value="EN_PROCESO" ${o.status==='EN_PROCESO'?'selected':''}>EN PROCESO</option>
+                            <option value="COMPLETADO" ${o.status==='COMPLETADO'?'selected':''}>COMPLETADO</option>
+                        </select>
+                        <button onclick="window.deleteOrder('${o.id}')" style="margin-top:10px; color:#ff4444; border-color:#ff4444; width:100%; font-size:0.6rem;">BORRAR REGISTRO</button>
+                    </div>`;
+            });
+        }
+
+        function initAdmin() {
+            // Cargas iniciales
+            fetchChatsData();
+            fetchProductsData();
+            fetchOrdersData();
+
+            // Suscripciones Realtime
+            supabase.channel('admin-chats').on('postgres_changes', { event: '*', schema: 'public', table: 'chats' }, fetchChatsData).subscribe();
+            supabase.channel('admin-products').on('postgres_changes', { event: '*', schema: 'public', table: 'products' }, fetchProductsData).subscribe();
+            supabase.channel('admin-orders').on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, fetchOrdersData).subscribe();
+        }
+
+        // --- FUNCIONES GLOBALES ---
+        window.openChat = async (id) => {
+            activeChatId = id;
+            document.getElementById('chat-box').style.display = "block";
+            document.getElementById('chat-placeholder').style.display = "none";
+            fetchChatsData(); // Para actualizar clase active
+
+            const getMsgs = async () => {
+                const { data: messages } = await supabase.from('messages').select('*').eq('chat_id', id).order('created_at', { ascending: true });
+                const win = document.getElementById('admin-chat-win');
+                win.innerHTML = "";
+                if(messages) {
+                    messages.forEach(d => {
+                        const side = d.sender === 'admin' ? 'admin' : 'user';
+                        let text = d.text ? d.text.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>') : "";
+                        let html = `<div class="msg ${side}">${text}`;
+                        if(d.file_url) html += `<img src="${d.file_url}" style="width:100%; border-radius:10px; margin-top:5px; cursor:pointer;" onclick="window.open('${d.file_url}')">`;
+                        win.innerHTML += html + `</div>`;
+                    });
+                }
+                win.scrollTop = win.scrollHeight;
+            }
+
+            getMsgs();
+
+            if (currentChatChannel) supabase.removeChannel(currentChatChannel);
+            currentChatChannel = supabase.channel('current-chat')
+                .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages', filter: `chat_id=eq.${id}` }, getMsgs).subscribe();
+        };
+
+        document.getElementById('btnAdminSend').onclick = async () => {
+            const input = document.getElementById('admin-input');
+            if (!input.value.trim() || !activeChatId) return;
+            await supabase.from('messages').insert([{
+                chat_id: activeChatId,
+                text: input.value,
+                sender: "admin"
+            }]);
+            await supabase.from('chats').update({ updated_at: new Date().toISOString() }).eq('id', activeChatId);
+            input.value = "";
+        };
+
+        window.deleteChat = async (id, event) => {
+            event.stopPropagation();
+            if(!confirm("¿Borrar chat y mensajes?")) return;
+            await supabase.from('chats').delete().eq('id', id);
+            if(activeChatId === id) location.reload();
+        };
+
+        window.updateOrderStatus = async (id, s) => {
+            try { 
+                await supabase.from('orders').update({ status: s }).eq('id', id);
+            } catch (e) { alert("Error al actualizar"); }
+        };
+
+        window.deleteOrder = async (id) => { 
+            if(confirm("¿Borrar registro de pedido?")) {
+                await supabase.from('orders').delete().eq('id', id);
+            }
+        };
+
+        // --- PRODUCTOS ---
+        document.getElementById('btnSaveProduct').onclick = async () => {
+            const btn = document.getElementById('btnSaveProduct');
+            const id = document.getElementById('p-id').value;
+            const name = document.getElementById('p-name').value;
+            const price = parseFloat(document.getElementById('p-price').value);
+            
+            let orderIndex = document.getElementById('p-order').value;
+            if(orderIndex !== "") orderIndex = parseInt(orderIndex);
+            else orderIndex = null;
+
+            const fileInput = document.getElementById('p-file');
+            const oldImgUrl = document.getElementById('p-img-old').value;
+
+            if (!name || isNaN(price)) return alert("Nombre y Precio ($) son obligatorios");
+            btn.disabled = true; btn.innerText = "SUBIENDO...";
+
+            try {
+                let finalImgUrl = oldImgUrl;
+                if (fileInput.files[0]) {
+                    const file = fileInput.files[0];
+                    const path = `products/${Date.now()}_${file.name}`;
+                    const { error } = await supabase.storage.from('products').upload(path, file);
+                    if(error) throw error;
+
+                    const { data } = supabase.storage.from('products').getPublicUrl(path);
+                    finalImgUrl = data.publicUrl;
+                }
+                
+                if (!finalImgUrl) throw new Error("Se requiere imagen");
+
+                const payload = { name, price, order_index: orderIndex, image_url: finalImgUrl };
+                
+                if (id) await supabase.from('products').update(payload).eq('id', id);
+                else await supabase.from('products').insert([payload]);
+
+                resetProductForm();
+                alert("¡Guardado!");
+            } catch (err) { alert("Error: " + err.message); } 
+            finally { btn.disabled = false; btn.innerText = "GUARDAR PRODUCTO"; }
+        };
+
+        window.loadProductToEdit = (id, name, price, img, orderVal) => {
+            document.getElementById('form-title').innerText = "✎ Editando...";
+            document.getElementById('p-id').value = id;
+            document.getElementById('p-name').value = name;
+            document.getElementById('p-price').value = price;
+            document.getElementById('p-order').value = orderVal; 
+            document.getElementById('p-img-old').value = img;
+            document.getElementById('btnCancelEdit').style.display = "block";
+            window.scrollTo(0,0);
+        };
+
+        window.deleteProduct = async (id) => { 
+            if(confirm("¿Borrar producto?")) {
+                await supabase.from('products').delete().eq('id', id);
+            }
+        };
+
+        function resetProductForm() {
+            document.getElementById('form-title').innerText = "+ Nuevo Producto";
+            document.getElementById('p-id').value = "";
+            document.getElementById('p-name').value = "";
+            document.getElementById('p-price').value = "";
+            document.getElementById('p-order').value = ""; 
+            document.getElementById('p-file').value = "";
+            document.getElementById('p-img-old').value = "";
+            document.getElementById('btnCancelEdit').style.display = "none";
+        }
+        document.getElementById('btnCancelEdit').onclick = resetProductForm;
+    </script>
+</body>
+</html>
